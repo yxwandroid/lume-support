@@ -6,6 +6,15 @@
     en: { support: "Support", privacy: "Privacy Policy", terms: "Usage Guide" }
   };
   const pageKey = { "index.html": "support", "privacy.html": "privacy", "terms.html": "terms" };
+  const channels = new Set(["xhs", "douyin", "wechat"]);
+  const channel = new URLSearchParams(location.search).get("from");
+  if (channels.has(channel)) {
+    for (const link of document.querySelectorAll("[data-download]")) {
+      const url = new URL(link.href);
+      url.searchParams.set("ct", `lume-${channel}-${link.dataset.download}`);
+      link.href = url.href;
+    }
+  }
   function selectLanguage() {
     const requested = location.hash.slice(1);
     const fallback = Object.prototype.hasOwnProperty.call(labels, document.documentElement.lang) ? document.documentElement.lang : "zh-Hans";
