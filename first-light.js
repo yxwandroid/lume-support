@@ -1,6 +1,10 @@
 'use strict';
 (() => {
   const channel = new URLSearchParams(location.search).get('from');
+  // Social apps may drop the language fragment when linkifying a caption.
+  if (!location.hash && ["ig", "pin", "x"].includes(channel)) {
+    location.replace("#en");
+  }
   if (['xhs', 'douyin', 'ig', 'pin', 'x'].includes(channel)) {
     for (const a of document.querySelectorAll('[data-apple]')) {
       const url = new URL(a.href);
