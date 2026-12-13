@@ -15,6 +15,18 @@
       a.href = url.href;
     }
   }
+  // The shared social posts used #en as a fallback for every visitor.
+  // Only adjust that initial landing. Keep language-specific links and manual choices.
+  const language = navigator.language.toLowerCase().split('-')[0];
+  if (language === 'ja' || language === 'ko') {
+    const shared = ['threads', 'x', 'ig', 'pin', 'tiktok'].includes(channel);
+    if (!location.hash && (!channel || markets.get(channel) === 'en')) {
+      document.documentElement.lang = language;
+    } else if (shared && location.hash === '#en' &&
+               performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+      history.replaceState(history.state, '', '#' + language);
+    }
+  }
   for (const view of document.querySelectorAll('.viewer')) {
     for (const btn of view.querySelectorAll('button')) {
       btn.addEventListener('click', () => {
