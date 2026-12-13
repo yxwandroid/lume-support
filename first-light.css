@@ -48,3 +48,17 @@ button[aria-pressed=true]{color:var(--amber);border-bottom-color:currentColor}
   .settings{width:100%}header{padding:12px 0}.spec{margin:10px 0 18px}
   figcaption{margin:6px 0}.switch,small{font-size:12px}h2{margin:20px 0 0}
 }
+article{scroll-margin-top:110px}
+.lead p,.settings p{text-wrap:balance}
+nav{flex-wrap:wrap}
+nav a{white-space:nowrap}
+:lang(ja){font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+:lang(ko){word-break:keep-all}
+h1:lang(ja){font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+h1:lang(ko){font-family:"AppleMyungjo","Batang",serif}
+.languages{font-size:14px;margin:0 0 16px}
+@media(max-width:435px){
+  header{flex-direction:column;align-items:flex-start;gap:4px}
+  nav{width:100%;gap:2px 8px}
+  nav a{padding:5px 0}
+}

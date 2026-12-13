@@ -15,12 +15,13 @@
       link.href = url.href;
     }
   }
+  const articles = document.querySelectorAll("article[lang]");
+  const languages = new Set(Array.from(articles, article => article.lang));
   function selectLanguage() {
     const requested = location.hash.slice(1);
-    const fallback = Object.prototype.hasOwnProperty.call(labels, document.documentElement.lang) ? document.documentElement.lang : "zh-Hans";
-    const lang = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : fallback;
+    const lang = languages.has(requested) ? requested : document.documentElement.lang;
     document.documentElement.lang = lang;
-    for (const article of document.querySelectorAll("article[lang]")) {
+    for (const article of articles) {
       article.hidden = article.id !== lang;
       if (!article.hidden) document.title = article.dataset.pageTitle;
     }
@@ -28,9 +29,11 @@
       if (link.dataset.language === lang) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
+    // Support, privacy and usage pages currently have English and Chinese versions.
+    const pageLang = Object.prototype.hasOwnProperty.call(labels, lang) ? lang : "en";
     for (const link of document.querySelectorAll("[data-page]")) {
-      link.href = link.dataset.page + "#" + lang;
-      if (link.closest(".page-nav")) link.textContent = labels[lang][pageKey[link.dataset.page]];
+      link.href = link.dataset.page + "#" + pageLang;
+      if (link.closest(".page-nav")) link.textContent = labels[pageLang][pageKey[link.dataset.page]];
     }
   }
   addEventListener("hashchange", selectLanguage);

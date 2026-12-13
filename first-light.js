@@ -1,11 +1,14 @@
 'use strict';
 (() => {
   const channel = new URLSearchParams(location.search).get('from');
-  // Social apps may drop the language fragment when linkifying a caption.
-  if (!location.hash && ["ig", "pin", "x"].includes(channel)) {
-    location.replace("#en");
-  }
-  if (['xhs', 'douyin', 'ig', 'pin', 'x'].includes(channel)) {
+  // Some social apps strip the language fragment. site.js still honors explicit choices.
+  const markets = new Map([
+    ['xhs', 'zh-Hans'], ['douyin', 'zh-Hans'], ['jp', 'ja'], ['kr', 'ko'],
+    ['ig', 'en'], ['pin', 'en'], ['x', 'en'], ['threads', 'en'],
+    ['yt', 'en'], ['tiktok', 'en'], ['reddit', 'en'], ['ph', 'en']
+  ]);
+  if (markets.has(channel)) {
+    document.documentElement.lang = markets.get(channel);
     for (const a of document.querySelectorAll('[data-apple]')) {
       const url = new URL(a.href);
       url.searchParams.set('ct', 'lume-light-' + channel);
