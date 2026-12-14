@@ -7,6 +7,13 @@
     ja:['jp','同じ色合いで撮る','Lumeでプレビュー','Lumeを入手','レシピを保存','取り込む前に仕上がりを確認できます。初めての方は、インストール後にこのページに戻り、「Lumeでプレビュー」をタップしてください。','リンクを読み込めません。送信者に完全なリンクかレシピファイルを送ってもらってください。','開かない場合はSafariでお試しください。ファイルを保存して、Settings → My Presets → Import Recipe から読み込むこともできます。','App Storeで「Lume - レトロカメラ」を検索','冬の夜の撮影ガイド'],
     ko:['kr','같은 색감으로 찍기','Lume에서 미리 보기','Lume 다운로드','레시피 파일 저장','미리 본 다음 가져올 수 있어요. 처음이라면 앱을 설치한 뒤 이 페이지로 돌아와 ‘Lume에서 미리 보기’를 눌러 주세요.','링크를 읽을 수 없어요. 보낸 분에게 전체 링크나 레시피 파일을 요청해 주세요.','앱이 열리지 않으면 Safari에서 열거나 파일을 저장한 뒤 Settings → My Presets → Import Recipe에서 가져오세요.','App Store에서 ‘Lume - 레트로 카메라’ 검색','겨울밤 촬영 가이드']
   };
+  const freeNote = {
+    "zh-Hans": "当前免费版可直接用这份配方，无需购买 Pro。",
+    "zh-Hant": "目前的免費版可直接使用這組配方，不必購買 Pro。",
+    "en": "This recipe works in the current free version. No Pro purchase is needed.",
+    "ja": "このレシピは現在の無料版で使えます。Proの購入は不要です。",
+    "ko": "현재 무료 버전에서 Pro 결제 없이 이 레시피를 쓸 수 있어요."
+  };
   const samples = {
     postcard:['winter/postcard','winter/postcard.jpg'],snow:['winter/snow','winter/snow.jpg'],
     reflection:['winter/reflection','winter/reflection.jpg'],first:['first-light/first-light','first-light/snow-after.jpg']
@@ -26,7 +33,7 @@
     get('more').href = 'winter-' + language + '.html';
     const channel = state?.key ? 'winter-' + state.key : 'friend';
     get('install').href = 'https://apps.apple.com/' + region + '/app/id6828319095?pt=127613929&ct=lume-' + channel + '&mt=8';
-    get('intro').textContent = state === undefined ? '…' : state ? intro : error;
+    get('intro').textContent = state === undefined ? '…' : state ? [intro, state.key ? freeNote[language] : ''].join(' ').trim() : error;
     get('help').textContent = state ? help : '';
     get('name').textContent = state?.name || '';
     for (const id of ['name','file','open']) get(id).hidden = !state;
