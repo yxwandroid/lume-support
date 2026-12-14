@@ -1,10 +1,18 @@
 'use strict';
 (() => {
   const channel = new URLSearchParams(location.search).get('from');
-  if (['x','threads','ig','xhs','douyin','pin','yt','tiktok','ph'].includes(channel)) {
+  if (['x','threads','ig','xhs','douyin','pin','yt','tiktok','ph','x-rain','threads-rain','jp','kr','reddit'].includes(channel)) {
     for (const link of document.querySelectorAll('[data-winter]')) {
       const url = new URL(link.href);
       url.searchParams.set('ct','lume-winter-' + channel);
+      link.href = url.href;
+    }
+    // Keep the incoming campaign on this reader's path to the recipe.
+    // A freshly shared recipe below remains independent of the original source.
+    for (const link of document.querySelectorAll('a[href^="recipe.html?look="]')) {
+      const url = new URL(link.href);
+      const family = document.querySelector('[data-apple]') ? 'light' : 'winter';
+      url.searchParams.set('from',family + '-' + channel);
       link.href = url.href;
     }
     for (const link of document.querySelectorAll('nav [href^="winter-"]')) {

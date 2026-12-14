@@ -1,0 +1,36 @@
+.store-row, .store-row label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.store-row { margin: 12px 0; }
+.store-row label { gap: 4px 8px; }
+.store-row select, .letter .store-row select {
+  width: auto;
+  max-width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  padding: 6px 8px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.store-row a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  padding-block: 10px;
+  font-size: 14px;
+}
+.store-row :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.lead .actions { margin: 17px 0 8px; }
+.lead .store-row { margin: 6px 0 16px; }
+.letter .actions { margin-top: 14px; }

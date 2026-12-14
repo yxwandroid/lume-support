@@ -31,8 +31,11 @@
     document.querySelectorAll('nav button').forEach(el => el.setAttribute('aria-current', String(el.lang === language)));
     for (const [id,label] of Object.entries({title,open,install,file,search,more})) get(id).textContent = label;
     get('more').href = 'winter-' + language + '.html';
-    const channel = state?.key ? 'winter-' + state.key : 'friend';
+    const source = params.get('from') || '';
+    const attributed = state?.key && /^(?:light|winter)-(?:x|threads|ig|xhs|douyin|pin|yt|tiktok|ph|x-rain|threads-rain|jp|kr|reddit)$/.test(source);
+    const channel = attributed ? source : (state?.key ? 'winter-' + state.key : 'friend');
     get('install').href = 'https://apps.apple.com/' + region + '/app/id6828319095?pt=127613929&ct=lume-' + channel + '&mt=8';
+    document.dispatchEvent(new Event('lume-store-links'));
     get('intro').textContent = state === undefined ? '…' : state ? [intro, state.key ? freeNote[language] : ''].join(' ').trim() : error;
     get('help').textContent = state ? help : '';
     get('name').textContent = state?.name || '';
