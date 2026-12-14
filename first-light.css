@@ -62,3 +62,7 @@ h1:lang(ko){font-family:"AppleMyungjo","Batang",serif}
   nav{width:100%;gap:2px 8px}
   nav a{padding:5px 0}
 }
+
+.actions .status{max-width:100%;overflow-wrap:anywhere}
+.actions .copy{display:block;position:static;inset:auto;opacity:1;width:100%;height:auto;padding:9px;font-size:16px;cursor:text;touch-action:auto}
+.actions button.share{color:var(--amber);min-height:44px;text-decoration:underline}
