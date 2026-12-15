@@ -7,20 +7,33 @@
     ja: { support: "サポート", privacy: "Privacy Policy（英語）", terms: "Usage Guide（英語）" }
   };
   const pageKey = { "index.html": "support", "privacy.html": "privacy", "terms.html": "terms" };
-  const channels = new Set(["xhs", "douyin", "wechat"]);
-  const channel = new URLSearchParams(location.search).get("from");
-  if (channels.has(channel)) {
-    for (const link of document.querySelectorAll("[data-download]")) {
+  const downloadChannelLanguages = new Map([
+    ["xhs", "zh-Hans"], ["douyin", "zh-Hans"], ["wechat", "zh-Hans"],
+    ["yt", "en"], ["tiktok", "en"], ["ig", "en"], ["pin", "en"]
+  ]);
+  const query = new URLSearchParams(location.search);
+  const channel = query.get("from");
+  const downloadLinks = document.querySelectorAll("[data-download]");
+  const channelLanguage = downloadLinks.length ? downloadChannelLanguages.get(channel) : undefined;
+  if (channelLanguage) {
+    for (const link of downloadLinks) {
       const url = new URL(link.href);
       url.searchParams.set("ct", `lume-${channel}-${link.dataset.download}`);
       link.href = url.href;
+    }
+  }
+  if (query.get("view") === "edit") {
+    for (const link of downloadLinks) {
+      const editing = link.dataset.download === "edit";
+      link.classList.toggle("download-primary", editing);
+      if (editing) link.parentElement.prepend(link);
     }
   }
   const articles = document.querySelectorAll("article[lang]");
   const languages = new Set(Array.from(articles, article => article.lang));
   function selectLanguage() {
     const requested = location.hash.slice(1);
-    const lang = languages.has(requested) ? requested : document.documentElement.lang;
+    const lang = languages.has(requested) ? requested : (channelLanguage || document.documentElement.lang);
     document.documentElement.lang = lang;
     for (const article of articles) {
       article.hidden = article.id !== lang;
